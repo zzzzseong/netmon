@@ -4,7 +4,7 @@
 
 **A modern, beautiful CLI tool for network monitoring and process management**
 
-[![Go Version](https://img.shields.io/badge/Go-1.25%2B-00ADD8?style=flat&logo=go)](https://go.dev/)
+[![Go Version](https://img.shields.io/badge/Go-1.27%2B-00ADD8?style=flat&logo=go)](https://go.dev/)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/github/v/release/zzzzseong/netmon?color=brightgreen)](https://github.com/zzzzseong/netmon/releases)
 [![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey.svg)](https://github.com/zzzzseong/netmon)
@@ -155,7 +155,7 @@ Move-Item netmon.exe C:\Windows\System32\netmon.exe
 ### 🔨 Build from Source
 
 **Prerequisites:**
-- Go 1.25 or higher
+- Go 1.27 or higher
 - `traceroute` command (for `traceroute` functionality)
   - Linux: `sudo apt-get install traceroute` (Debian/Ubuntu) or `sudo yum install traceroute` (RHEL/CentOS)
   - macOS: Usually pre-installed, or `brew install traceroute`
@@ -718,7 +718,7 @@ source ~/.zshrc
 
 ## 🛠️ Tech Stack
 
-- **Language**: Go 1.25+
+- **Language**: Go 1.27+
 - **Core Dependencies**:
   - [`github.com/shirou/gopsutil/v4`](https://github.com/shirou/gopsutil) - System and process utilities
   - [`github.com/charmbracelet/lipgloss`](https://github.com/charmbracelet/lipgloss) - Terminal styling
