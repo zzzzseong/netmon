@@ -47,6 +47,10 @@
   - Reverse lookup (PTR records)
   - Response time measurement
   - No external dependencies (uses Go's net package)
+- **🔌 Connectivity Check** - Check whether a TCP port on a remote host is reachable
+  - Like `telnet host port` or `nc -zv`, but nothing to install and it exits by itself
+  - Tells apart open, refused, timed out, and DNS failure
+  - Exit code 1 on failure, so it works in scripts
 
 
 ### 🔍 Process Management
@@ -410,6 +414,42 @@ Response Time: 3ms
 
 ---
 
+### 🔌 Check Connectivity to a Port
+
+Check whether a TCP connection can be opened to a host and port. The connection is closed as soon as it opens, and the check gives up after 3 seconds. If the name resolves to several addresses, they are all tried at once and the port counts as open when any of them accepts:
+
+```bash
+netmon check <host> <port>
+```
+
+**Example:**
+```bash
+netmon check example.com 443
+```
+
+**Output:**
+```
+✓ OPEN      example.com:443 (93.184.216.34)  12ms
+```
+
+When the connection fails, the verdict tells you why:
+
+```
+✗ REFUSED   localhost:9 (127.0.0.1)  reached the host, but the port is closed (or a firewall rejected it)
+✗ TIMEOUT   10.255.255.1:80  no response within 3s (firewall drop, host down, or routing issue)
+✗ DNS FAIL  nope.invalid:80  could not resolve hostname
+```
+
+The exit code is `0` when the port is open and `1` otherwise, so it can be used in scripts:
+
+```bash
+netmon check db.internal 5432 && echo "database is reachable"
+```
+
+> `OPEN` means the TCP handshake succeeded. It does not prove the application behind the port is healthy.
+
+---
+
 ### 🔍 Find Process by PID, Port, or Name
 
 Find processes using a smart search that automatically detects PID, port, or process name:
@@ -544,6 +584,7 @@ Updated to v1.7.3
 | `route` | Display routing table with smart filtering | `netmon route` | `-w`, `-n <sec>` |
 | `stats` | Display network statistics summary | `netmon stats` | `-w`, `-n <sec>` |
 | `dns` | Perform DNS lookup | `netmon dns <domain|ip>` | - |
+| `check` | Check TCP connectivity to a host and port | `netmon check <host> <port>` | - |
 | `conn` | Show active ESTABLISHED connections | `netmon conn` | `-w`, `-n <sec>` |
 | `find` | Find process by PID, port, or name (auto-detects) | `netmon find <pid|port|name>` | - |
 | `shutdown` | Shutdown a process | `netmon shutdown <pid>` | - |

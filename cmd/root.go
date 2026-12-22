@@ -37,6 +37,7 @@ func newRootCmd(cfg Config) *cobra.Command {
 	cmd.AddCommand(newShutdownCmd())
 	cmd.AddCommand(newStatsCmd())
 	cmd.AddCommand(newDNSCmd())
+	cmd.AddCommand(newCheckCmd())
 	cmd.AddCommand(newConnCmd())
 	cmd.AddCommand(newVersionCmd(cfg))
 	cmd.AddCommand(newUpdateCmd(cfg))
