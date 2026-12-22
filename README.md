@@ -429,16 +429,39 @@ netmon check example.com 443
 
 **Output:**
 ```
-✓ OPEN      example.com:443 (93.184.216.34)  12ms
+╭────────────────────────────────────────────────────────────╮
+│                                                            │
+│  🔌 Connectivity Check: example.com:443                    │
+│                                                            │
+│  Status:     ✓ OPEN                                        │
+│  Address:    93.184.216.34:443                             │
+│  Time:       12ms                                          │
+│                                                            │
+╰────────────────────────────────────────────────────────────╯
 ```
 
-When the connection fails, the verdict tells you why:
+When the connection fails, `Status` and `Reason` tell you why:
 
 ```
-✗ REFUSED   localhost:9 (127.0.0.1)  reached the host, but the port is closed (or a firewall rejected it)
-✗ TIMEOUT   10.255.255.1:80  no response within 3s (firewall drop, host down, or routing issue)
-✗ DNS FAIL  nope.invalid:80  could not resolve hostname
+╭────────────────────────────────────────────────────────────╮
+│                                                            │
+│  🔌 Connectivity Check: 10.255.255.1:80                    │
+│                                                            │
+│  Status:     ✗ TIMEOUT                                     │
+│  Address:    10.255.255.1:80                               │
+│  Reason:     no response within 3s                         │
+│              (firewall drop, host down, or routing issue)  │
+│                                                            │
+╰────────────────────────────────────────────────────────────╯
 ```
+
+| Status | Meaning |
+|--------|---------|
+| `OPEN` | The connection was accepted |
+| `REFUSED` | Reached the host, but the port is closed (or a firewall rejected it) |
+| `TIMEOUT` | No response within 3 seconds (firewall drop, host down, or routing issue) |
+| `DNS FAIL` | The hostname could not be resolved |
+| `FAILED` | Any other error, shown as reported by the OS |
 
 The exit code is `0` when the port is open and `1` otherwise, so it can be used in scripts:
 
