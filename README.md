@@ -176,7 +176,7 @@ sudo mv netmon /usr/local/bin/
 ```
 
 > Source builds report `Version: dev`. Release binaries get their version and build date from the release tag via
-> `go build -ldflags "-X main.Version=1.8.0 -X main.BuildDate=$(date -u +%Y-%m-%d)" .`
+> `go build -ldflags "-X main.Version=1.8.1 -X main.BuildDate=$(date -u +%Y-%m-%d)" .`
 
 **Windows:**
 
@@ -579,15 +579,15 @@ netmon update
 ```
 # Already on the latest version
 Checking for updates...
-Already up to date (v1.8.0)
+Already up to date (v1.8.1)
 
 # Update available
 Checking for updates...
-Updating v1.7.3 → v1.8.0
+Updating v1.8.0 → v1.8.1
 Downloading netmon-linux-amd64.tar.gz...
 Verifying checksum...
 Installing to /usr/local/bin/netmon...
-Updated to v1.8.0
+Updated to v1.8.1
 ```
 
 > **Note:** If the install directory (e.g. `/usr/local/bin`) requires root access, netmon automatically retries with `sudo`.
@@ -629,7 +629,14 @@ Updated to v1.8.0
 
 ---
 
-## 🆕 What's New in v1.8.0
+## 🆕 What's New in v1.8.1
+
+Released: 2026-12-22
+
+- 🔒 **Security Update** - Binaries are now built with Go 1.27 and up-to-date dependencies. v1.8.0 was built with Go 1.25.14, which has 15 known standard library vulnerabilities in code netmon calls; `govulncheck` reports none for this release
+- 🍎 **macOS 13 or Later** - Go 1.27 no longer supports macOS 12, so neither does netmon. Stay on v1.8.0 if you cannot upgrade macOS
+
+## What's New in v1.8.0
 
 Released: 2026-12-22
 
