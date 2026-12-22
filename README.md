@@ -176,7 +176,7 @@ sudo mv netmon /usr/local/bin/
 ```
 
 > Source builds report `Version: dev`. Release binaries get their version and build date from the release tag via
-> `go build -ldflags "-X main.Version=1.7.3 -X main.BuildDate=$(date -u +%Y-%m-%d)" .`
+> `go build -ldflags "-X main.Version=1.8.0 -X main.BuildDate=$(date -u +%Y-%m-%d)" .`
 
 **Windows:**
 
@@ -579,15 +579,15 @@ netmon update
 ```
 # Already on the latest version
 Checking for updates...
-Already up to date (v1.7.3)
+Already up to date (v1.8.0)
 
 # Update available
 Checking for updates...
-Updating v1.7.2 → v1.7.3
+Updating v1.7.3 → v1.8.0
 Downloading netmon-linux-amd64.tar.gz...
 Verifying checksum...
 Installing to /usr/local/bin/netmon...
-Updated to v1.7.3
+Updated to v1.8.0
 ```
 
 > **Note:** If the install directory (e.g. `/usr/local/bin`) requires root access, netmon automatically retries with `sudo`.
@@ -629,7 +629,13 @@ Updated to v1.7.3
 
 ---
 
-## 🆕 What's New in v1.7.3
+## 🆕 What's New in v1.8.0
+
+Released: 2026-12-22
+
+- 🔌 **Connectivity Check** - New `netmon check <host> <port>` command tells you whether a TCP port on a remote host is reachable, like `telnet host port` or `nc -zv` but with nothing to install and no session to leave. The result box shows `OPEN`, `REFUSED`, `TIMEOUT`, `DNS FAIL` or `FAILED` together with the address that was dialed and the reason for a failure. It gives up after 3 seconds, tries every address a name resolves to at once, and exits with code 1 unless the port is open so it works in scripts
+
+## What's New in v1.7.3
 
 Released: 2026-09-18
 
